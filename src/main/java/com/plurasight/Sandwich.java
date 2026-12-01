@@ -1,58 +1,156 @@
 package com.plurasight;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 
-public class Sandwich {
-    String typeOfBread;
-    String typeOfMeats;
-    String TypeOfCheese;
-    String getTypeOfSauces;
-    String[] regularTopping;//Todo:should change the name of this to a better variable name;
+public class Sandwich extends Item{
+    Bread bread;
+    Meat meat;
+    Cheese cheese;
+    Size size;
+    ArrayList<Sauce> sauces;
+    ArrayList<RegularTopping>  regularToppings;
     BigDecimal price;
+    Boolean extraMeat;
+    Boolean extraCheese;
 
 
 
 
-    public String getTypeOfBread() {
-        return typeOfBread;
+    // Saves the bread choice and adds the base price for the sandwich size.
+    public void choosBread(Bread bread){
+        this.bread = bread;
+        switch (size){
+            case LARGE -> addPrice(8.50);
+            case MEDIUM -> addPrice(7);
+            case SMALL -> addPrice(5.50);
+        }
     }
 
-    public void setTypeOfBread(String typeOfBread) {
-        this.typeOfBread = typeOfBread;
+    // Saves the meat choice and adds the meat charge for the sandwich size.
+    public void addMeat(Meat meat){
+        this.meat = meat;
+        switch (size){
+            case LARGE -> addPrice(3);
+            case MEDIUM -> addPrice(2);
+            case SMALL -> addPrice(1);
+        }
     }
 
-    public String getTypeOfMeats() {
-        return typeOfMeats;
+    // Adds the extra meat charge once when requested.
+    public void addExtraMeat(Boolean extra){
+        if(!this.extraMeat) {
+            if (extra) {
+                switch (size) {
+                    case LARGE -> addPrice(1.50);
+                    case MEDIUM -> addPrice(1);
+                    case SMALL -> addPrice(.50);
+                }
+                this.extraMeat = true;
+            }
+        }
     }
 
-    public void setTypeOfMeats(String typeOfMeats) {
-        this.typeOfMeats = typeOfMeats;
+    // Saves the cheese choice and adds the cheese charge for the sandwich size.
+    public void addCheese(Cheese cheese){
+        this.cheese = cheese;
+        switch (size){
+            case LARGE -> addPrice(2.25);
+            case MEDIUM -> addPrice(1.50);
+            case SMALL -> addPrice(.75);
+        }
     }
 
-    public String getTypeOfCheese() {
-        return TypeOfCheese;
+    // Adds the extra cheese charge once when requested.
+    public void addExtraCheese(Boolean extra){
+        if(!this.extraCheese) {
+            if (extra) {
+                switch (size) {
+                    case LARGE -> addPrice(.90);
+                    case MEDIUM -> addPrice(.60);
+                    case SMALL -> addPrice(.30);
+                }
+                this.extraCheese = true;
+            }
+        }
     }
 
-    public void setTypeOfCheese(String typeOfCheese) {
-        TypeOfCheese = typeOfCheese;
+    // Adds each selected regular topping once. Regular toppings are included in the price.
+    public void addRegularToppings(ArrayList<RegularTopping> regularToppings){
+        for (RegularTopping regularToppingAddToSandwich: regularToppings){
+            if (!this.regularToppings.contains(regularToppingAddToSandwich)){
+                this.regularToppings.add(regularToppingAddToSandwich);
+            }
+        }
     }
 
-    public String getGetTypeOfSauces() {
-        return getTypeOfSauces;
+    // Adds each selected sauce once. Sauces are included in the price.
+    public void addSauce(ArrayList<Sauce> sauce){
+        for (Sauce sauceAddToSandwich: sauce){
+            if (!this.sauces.contains(sauceAddToSandwich)){
+                this.sauces.add(sauceAddToSandwich);
+            }
+        }
     }
 
-    public void setGetTypeOfSauces(String getTypeOfSauces) {
-        this.getTypeOfSauces = getTypeOfSauces;
+    @Override
+    void addPrice(double price){
+        BigDecimal p = BigDecimal.valueOf(price);
+        this.price = this.price.add(p);
     }
 
-    public String[] getRegularTopping() {
-        return regularTopping;
+    // TODO: Ask the professor if a sandwich can have more than one type of meat, like ham and bacon.
+    // TODO: Ask the professor if a sandwich can have more than one type of cheese, like cheddar and Swiss.
+    // TODO: Ask the professor if we need to show extra regular toppings, like extra lettuce, on the receipt even though they are free.
+    public Bread getBread() {
+        return bread;
     }
 
-    public void setRegularTopping(String[] regularTopping) {
-        this.regularTopping = regularTopping;
+    public void setBread(Bread bread) {
+        this.bread = bread;
     }
 
+    public Meat getMeat() {
+        return meat;
+    }
+
+    public void setMeat(Meat meat) {
+        this.meat = meat;
+    }
+
+    public Cheese getCheese() {
+        return cheese;
+    }
+
+    public void setCheese(Cheese cheese) {
+        this.cheese = cheese;
+    }
+
+    public Size getSize() {
+        return size;
+    }
+
+    public void setSize(Size size) {
+        this.size = size;
+    }
+
+    public ArrayList<Sauce> getSauces() {
+        return sauces;
+    }
+
+    public void setSauces(ArrayList<Sauce> sauces) {
+        this.sauces = sauces;
+    }
+
+    public ArrayList<RegularTopping> getRegularToppings() {
+        return regularToppings;
+    }
+
+    public void setRegularToppings(ArrayList<RegularTopping> regularToppings) {
+        this.regularToppings = regularToppings;
+    }
+
+    @Override
     public BigDecimal getPrice() {
         return price;
     }
