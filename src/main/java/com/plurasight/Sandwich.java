@@ -11,14 +11,6 @@ public class Sandwich {
     BigDecimal price;
 
 
-    String[] typeOfBread = {"white", "wheat", "rye", "wrap"};
-    String[] meats = {"steak", "ham", "salami", "roast beef", "chicken", "bacon"};
-    String[] typeOfCheese = {"american", "provolone", "provolone", "cheddar", "swiss"};
-    String[] sauces = {"mayo", "mustard", "ketchup", "italian", "thousand island", "vinaigrette"};
-    String[] regularToppings = {"lettuce", "peppers", "onions", "tomatoes", "jalapeños", "cucumbers",
-            "pickles", "guacamole", "mushrooms"};
-    int[] sandwichSize = {4,8,12};
-
 
 
     public String getTypeOfBread() {
