@@ -8,11 +8,12 @@ public class Sandwich extends Item{
     Meat meat;
     Cheese cheese;
     Size size;
-    ArrayList<Sauce> sauces;
-    ArrayList<RegularTopping>  regularToppings;
     BigDecimal price;
     Boolean extraMeat;
     Boolean extraCheese;
+    ArrayList<Sides> side;
+    ArrayList<Sauce> sauces;
+    ArrayList<RegularTopping>  regularToppings;
 
 
 
@@ -92,6 +93,16 @@ public class Sandwich extends Item{
             }
         }
     }
+
+
+    //Todo:Ask the instructor can customer duplicate things on side.
+    //Add on the side sauce others thing
+    public void onSide(ArrayList<Sides> side){
+        for(Sides s: side){
+            if(!this.side.contains(s)) this.side.add(s);
+        }
+    }
+
 
     @Override
     void addPrice(double price){
