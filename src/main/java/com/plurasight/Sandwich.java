@@ -99,9 +99,10 @@ public class Sandwich extends Item{
         this.price = this.price.add(p);
     }
 
-    // TODO: Ask the professor if a sandwich can have more than one type of meat, like ham and bacon.
-    // TODO: Ask the professor if a sandwich can have more than one type of cheese, like cheddar and Swiss.
-    // TODO: Ask the professor if we need to show extra regular toppings, like extra lettuce, on the receipt even though they are free.
+    //ToDo:Ask the professor
+    // TODO:  if a sandwich can have more than one type of meat, like ham and bacon.
+    // TODO:  if a sandwich can have more than one type of cheese, like cheddar and Swiss.
+    // TODO:  if we need to show extra regular toppings, like extra lettuce, on the receipt even though they are free.
     public Bread getBread() {
         return bread;
     }
