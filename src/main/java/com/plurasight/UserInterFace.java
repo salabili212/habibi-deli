@@ -1,4 +1,8 @@
 package com.plurasight;
 
-public class userInterFace {
+public class UserInterFace {
+    public void homeScreen(){
+
+    }
+
 }
