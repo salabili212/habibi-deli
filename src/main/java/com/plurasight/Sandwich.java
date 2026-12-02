@@ -105,35 +105,34 @@ public class Sandwich extends Item{
     }
 
 
-
     // Adds each selected regular topping once. Regular toppings are included in the price.
-    public void addRegularToppings(ArrayList<RegularTopping> regularToppings){
-        for (RegularTopping regularToppingAddToSandwich: regularToppings){
-            if (!this.regularToppings.contains(regularToppingAddToSandwich)){
-                this.regularToppings.add(regularToppingAddToSandwich);
-            }
+    public void addRegularToppings(RegularTopping regularToppings){
+        if(this.regularToppings.contains(regularToppings)){
+            System.out.println("Already added if need pick another topping.");
+        }else{
+            this.regularToppings.add(regularToppings);
         }
     }
 
     // Adds each selected sauce once. Sauces are included in the price.
-    public void addSauce(ArrayList<Sauce> sauce){
-        for (Sauce sauceAddToSandwich: sauce){
-            if (!this.sauces.contains(sauceAddToSandwich)){
-                this.sauces.add(sauceAddToSandwich);
-            }
+    public void addSauce(Sauce sauce){
+        if (this.sauces.contains(sauce)){
+            System.out.println("Already added if need pick another sauce.");
+        }else{
+            this.sauces.add(sauce);
         }
     }
 
 
-    //todo:make it add one extra on side for each type
+
     //Add on the side sauce others thing
     public void onSide(Sides side){
         if (this.side.contains(side)){
             System.out.println("Already added if need pick another side.");
+        }else{
+            this.side.add(side);
         }
-        for(Sides s: side){
-            if(!this.side.contains(s)) this.side.add(s);
-        }
+
     }
 
 
