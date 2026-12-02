@@ -151,21 +151,7 @@ public class Sandwich extends Item{
         this.bread = bread;
     }
 
-    public Meat getMeat() {
-        return meat;
-    }
 
-    public void setMeat(Meat meat) {
-        this.meat = meat;
-    }
-
-    public Cheese getCheese() {
-        return cheese;
-    }
-
-    public void setCheese(Cheese cheese) {
-        this.cheese = cheese;
-    }
 
     public Size getSize() {
         return size;
