@@ -2,18 +2,20 @@ package com.plurasight;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Sandwich extends Item{
     Bread bread;
-    Meat meat;
-    Cheese cheese;
-    Size size;
-    BigDecimal price;
-    Boolean extraMeat;
-    Boolean extraCheese;
+    HashMap<Meat,Boolean> meat;
+    HashMap<Cheese,Boolean> cheese;
     ArrayList<Sides> side;
     ArrayList<Sauce> sauces;
     ArrayList<RegularTopping>  regularToppings;
+    Size size;
+    BigDecimal price;
+
+
+
 
 
 
@@ -28,53 +30,81 @@ public class Sandwich extends Item{
         }
     }
 
-    // Saves the meat choice and adds the meat charge for the sandwich size.
-    public void addMeat(Meat meat){
-        this.meat = meat;
-        switch (size){
-            case LARGE -> addPrice(3);
-            case MEDIUM -> addPrice(2);
-            case SMALL -> addPrice(1);
-        }
-    }
-
-    // Adds the extra meat charge once when requested.
-    public void addExtraMeat(Boolean extra){
-        if(!this.extraMeat) {
-            if (extra) {
+    // Saves the meat choice and adds the meat charge for the sandwich size, and it does check extra meat needed.
+    public void addMeat(Meat meat,Boolean extra){
+        if(this.meat.containsKey(meat) && this.meat.get(meat) == false) {
+            System.out.println("That meat is already on your sandwich. Would you like an extra meat? (Y/N)");
+            //Todo:add the method to get the input for that in the userInterface
+            //todo:extra = function
+            if(extra == true){
+                this.meat.put(meat,extra);
                 switch (size) {
-                    case LARGE -> addPrice(1.50);
+                    case LARGE -> addPrice(1.5);
                     case MEDIUM -> addPrice(1);
                     case SMALL -> addPrice(.50);
                 }
-                this.extraMeat = true;
+            }
+            return;
+        }else if(this.meat.containsKey(meat) && this.meat.get(meat) == true) {
+            System.out.println("Your sandwich already has an extra portion of this meat. Please choose a different meat.");
+            return;
+        }else{
+            this.meat.put(meat, extra);
+            if(extra) {
+                switch (this.size) {
+                    case LARGE -> addPrice(4.5);
+                    case MEDIUM -> addPrice(3);
+                    case SMALL -> addPrice(1.5);
+                }
+            }else{
+                switch (this.size) {
+                    case LARGE -> addPrice(3);
+                    case MEDIUM -> addPrice(2);
+                    case SMALL -> addPrice(1);
+                }
             }
         }
     }
 
-    // Saves the cheese choice and adds the cheese charge for the sandwich size.
-    public void addCheese(Cheese cheese){
-        this.cheese = cheese;
-        switch (size){
-            case LARGE -> addPrice(2.25);
-            case MEDIUM -> addPrice(1.50);
-            case SMALL -> addPrice(.75);
-        }
-    }
 
-    // Adds the extra cheese charge once when requested.
-    public void addExtraCheese(Boolean extra){
-        if(!this.extraCheese) {
-            if (extra) {
+
+    // Saves the cheese choice and adds the cheese charge for the sandwich size, and add extra if needed.
+    public void addCheese(Cheese cheese,boolean extra){
+        if(this.cheese.containsKey(cheese) && this.cheese.get(cheese) == false) {
+            System.out.println("That cheese is already on your sandwich. Would you like an extra cheese? (Y/N)");
+            //Todo:add the method to get the input for that in the userInterface
+            //todo:extra = function
+            if(extra == true){
+                this.cheese.put(cheese,extra);
                 switch (size) {
                     case LARGE -> addPrice(.90);
                     case MEDIUM -> addPrice(.60);
                     case SMALL -> addPrice(.30);
                 }
-                this.extraCheese = true;
+            }
+            return;
+        }else if(this.cheese.containsKey(cheese) && this.cheese.get(cheese) == true) {
+            System.out.println("Your sandwich already has an extra portion of this cheese. Please choose a different cheese.");
+            return;
+        }else{
+            this.cheese.put(cheese, extra);
+            if(extra) {
+                switch (size) {
+                    case LARGE -> addPrice(3.15);
+                    case MEDIUM -> addPrice(2.10);
+                    case SMALL -> addPrice(1.05);
+                }
+            }else{
+                switch (size) {
+                    case LARGE -> addPrice(2.25);
+                    case MEDIUM -> addPrice(1.50);
+                    case SMALL -> addPrice(.75);
+                }
             }
         }
     }
+
+
 
     // Adds each selected regular topping once. Regular toppings are included in the price.
     public void addRegularToppings(ArrayList<RegularTopping> regularToppings){
@@ -95,9 +125,12 @@ public class Sandwich extends Item{
     }
 
 
-    //Todo:Ask the instructor can customer duplicate things on side.
+    //todo:make it add one extra on side for each type
     //Add on the side sauce others thing
-    public void onSide(ArrayList<Sides> side){
+    public void onSide(Sides side){
+        if (this.side.contains(side)){
+            System.out.println("Already added if need pick another side.");
+        }
         for(Sides s: side){
             if(!this.side.contains(s)) this.side.add(s);
         }
@@ -110,17 +143,7 @@ public class Sandwich extends Item{
         this.price = this.price.add(p);
     }
 
-    //ToDo:Ask the professor
-    // TODO:  if a sandwich can have more than one type of meat, like ham and bacon.
-    // TODO:  if a sandwich can have more than one type of cheese, like cheddar and Swiss.
-    // TODO:  if we need to show extra regular toppings, like extra lettuce, on the receipt even though they are free.
 
-    public String sandwichDetails(){
-        String details;
-        details = this.size + " " + this.meat + " Sandwich ....$" + this.price + "\n";
-
-        return details;
-    }
     public Bread getBread() {
         return bread;
     }
