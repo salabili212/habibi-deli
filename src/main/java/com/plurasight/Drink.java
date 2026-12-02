@@ -20,8 +20,8 @@ public class Drink extends Item {
 
     @Override
     void addPrice(double price){
-        BigDecimal convertPriceToBigDecimalType = BigDecimal.valueOf(price);
-        this.price = convertPriceToBigDecimalType;
+        BigDecimal doublPriceToBigDecimalType = BigDecimal.valueOf(price);
+        this.price = doublPriceToBigDecimalType;
 
     }
     @Override
