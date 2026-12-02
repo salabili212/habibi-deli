@@ -30,7 +30,8 @@ public class Drink extends Item {
     }
 
     public String drinkDetails(){
-        String details = this.size + " " + this.flavor + "  ....  $"+ this.price;
+        String details = null;
+        details = this.size + " " + this.flavor + "  ....  $"+ this.price;
         return details;
     }
 
