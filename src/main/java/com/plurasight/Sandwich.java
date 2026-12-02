@@ -114,6 +114,13 @@ public class Sandwich extends Item{
     // TODO:  if a sandwich can have more than one type of meat, like ham and bacon.
     // TODO:  if a sandwich can have more than one type of cheese, like cheddar and Swiss.
     // TODO:  if we need to show extra regular toppings, like extra lettuce, on the receipt even though they are free.
+
+    public String sandwichDetails(){
+        String details;
+        details = this.size + " " + this.meat + " Sandwich ....$" + this.price + "\n";
+
+        return details;
+    }
     public Bread getBread() {
         return bread;
     }
