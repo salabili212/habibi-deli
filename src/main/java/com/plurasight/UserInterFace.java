@@ -61,7 +61,44 @@ public class UserInterFace {
 
     }
 
+    public void addChips(Scanner scanner, Order order){
+        Chips chips = new Chips();
+        int minValidChoice = 1;
+        int maxValidChoice = 7;
+
+        String chipsMenu = "Choose your chips ($2.75 each)\n" +
+                "\n" +
+                "1) Original\n" +
+                "2) BBQ\n" +
+                "3) Sour Cream & Onion\n" +
+                "4) Salt & Vinegar\n" +
+                "5) Cheddar\n" +
+                "6) Spicy\n" +
+                "7) Cancel chips\n" +
+                "\n" +
+                "Enter your choice (1–7):";
+
+        System.out.println(chipsMenu);
+        int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,chipsMenu);
+        while(true){
+            switch (userChoice){
+                case 1 -> chips.addChips(ChipFlavor.ORIGINAL);
+                case 2 -> chips.addChips(ChipFlavor.BBQ);
+                case 3 -> chips.addChips(ChipFlavor.SOUR_CREAM_AND_ONION);
+                case 4 -> chips.addChips(ChipFlavor.SALT_AND_VINEGAR);
+                case 5 -> chips.addChips(ChipFlavor.CHEDDAR);
+                case 6 -> chips.addChips(ChipFlavor.SPICY);
+                case 7 -> {
+                    return;
+                }
+            }
+            order.addItem(chips);
+        }
+    }
+
     private void addDrink(Scanner scanner, Order order){
+        int minValidChoice = 1;
+        int maxValidChoice = 4;
         Drink drink = new Drink();
         Size drinkSize = null;
         String drinkSizeMenu = "Choose your drink size\n" +
@@ -73,7 +110,7 @@ public class UserInterFace {
                 "\n" +
                 "Enter your choice (1–4):";
         System.out.println(drinkSizeMenu);
-        int userChoice = getUserChoice(scanner,1,4,drinkSizeMenu);
+        int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,drinkSizeMenu);
         switch (userChoice){
             case 1 -> drinkSize = Size.SMALL;
             case 2 -> drinkSize = Size.MEDIUM;
@@ -82,6 +119,8 @@ public class UserInterFace {
                 return;
             }
         }
+        minValidChoice = 1;
+        maxValidChoice = 10;
         String drinkMenu ="Choose your drink flavor\n" +
                 "\n" +
                 " 1) Coca-Cola\n" +
@@ -95,10 +134,10 @@ public class UserInterFace {
                 " 9) Water\n" +
                 "10) Cancel drink\n" +
                 "\n" +
-                "Enter your choice (1–11):";
+                "Enter your choice (1–10):";
         System.out.println(drinkMenu);
         DrinkFlavor drinkFlavor = null;
-        userChoice = getUserChoice(scanner,1,10,drinkMenu);
+        userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,drinkMenu);
         switch (userChoice){
             case 1 -> drinkFlavor = DrinkFlavor.COCA_COLA;
             case 2 -> drinkFlavor = DrinkFlavor.PEPSI;
@@ -117,7 +156,7 @@ public class UserInterFace {
         assert drinkSize != null;
 
         drink.addDrink(drinkFlavor,drinkSize);
-        System.out.println(drink.drinkDetails() + "added.");
+        System.out.println(drink.drinkDetails() + " added.");
         order.addItem(drink);
 
     }
