@@ -39,22 +39,14 @@ public void addMeat(Meat meat, Boolean extra) {
         System.out.println("Your sandwich already has an extra portion of this meat. Please choose a different meat.");
         return;
     } else {
-        this.meat.put(meat, extra);
-        if (extra) {
-            switch (this.size) {
-                case LARGE -> addPrice(4.50);
-                case MEDIUM -> addPrice(3.00);
-                case SMALL -> addPrice(1.50);
-            }
-        } else {
-            this.meat.put(meat,extra);
-            switch (this.size) {
-                case LARGE -> addPrice(3.00);
-                case MEDIUM -> addPrice(2.00);
-                case SMALL -> addPrice(1.00);
-            }
+        this.meat.put(meat,extra);
+        switch (this.size) {
+            case LARGE -> addPrice(3.00);
+            case MEDIUM -> addPrice(2.00);
+            case SMALL -> addPrice(1.00);
         }
     }
+    
 }
 ```
 

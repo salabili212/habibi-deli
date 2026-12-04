@@ -41,23 +41,16 @@ public class Sandwich extends Item{
         }else if(this.meat.containsKey(meat) && this.meat.get(meat) == true) {
             System.out.println("Your sandwich already has an extra portion of this meat. Please choose a different meat.");
             return;
+
         }else{
-            this.meat.put(meat, extra);
-            if(extra) {
-                switch (this.size) {
-                    case LARGE -> addPrice(4.5);
-                    case MEDIUM -> addPrice(3);
-                    case SMALL -> addPrice(1.5);
-                }
-            }else{
-                this.meat.put(meat,extra);
-                switch (this.size) {
-                    case LARGE -> addPrice(3);
-                    case MEDIUM -> addPrice(2);
-                    case SMALL -> addPrice(1);
-                }
+            this.meat.put(meat,extra);
+            switch (this.size) {
+                case LARGE -> addPrice(3);
+                case MEDIUM -> addPrice(2);
+                case SMALL -> addPrice(1);
             }
         }
+
     }
 
 
@@ -77,23 +70,16 @@ public class Sandwich extends Item{
         }else if(this.cheese.containsKey(cheese) && this.cheese.get(cheese) == true) {
             System.out.println("Your sandwich already has an extra portion of this cheese. Please choose a different cheese.");
             return;
+
         }else{
-            this.cheese.put(cheese, extra);
-            if(extra) {
-                switch (size) {
-                    case LARGE -> addPrice(3.15);
-                    case MEDIUM -> addPrice(2.10);
-                    case SMALL -> addPrice(1.05);
-                }
-            }else{
-                this.cheese.put(cheese,extra);
-                switch (size) {
-                    case LARGE -> addPrice(2.25);
-                    case MEDIUM -> addPrice(1.50);
-                    case SMALL -> addPrice(.75);
-                }
+            this.cheese.put(cheese,extra);
+            switch (size) {
+                case LARGE -> addPrice(2.25);
+                case MEDIUM -> addPrice(1.50);
+                case SMALL -> addPrice(.75);
             }
         }
+
     }
 
 
