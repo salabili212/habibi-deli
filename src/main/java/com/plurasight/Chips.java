@@ -14,8 +14,7 @@ public class Chips extends Item {
 
     @Override
     void addPrice(double price){
-        BigDecimal convertToBigDecimalPrice = BigDecimal.valueOf(price);
-        this.price = convertToBigDecimalPrice;
+        this.price = BigDecimal.valueOf(price);
 
     }
 

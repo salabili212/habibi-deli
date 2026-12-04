@@ -72,6 +72,7 @@ public class UserInterFace {
                 "4) Cancel drink\n" +
                 "\n" +
                 "Enter your choice (1–4):";
+        System.out.println(drinkSizeMenu);
         int userChoice = getUserChoice(scanner,1,4,drinkSizeMenu);
         switch (userChoice){
             case 1 -> drinkSize = Size.SMALL;
@@ -92,11 +93,12 @@ public class UserInterFace {
                 " 7) Iced Tea\n" +
                 " 8) Orange Juice\n" +
                 " 9) Water\n" +
-                "11) Cancel drink\n" +
+                "10) Cancel drink\n" +
                 "\n" +
                 "Enter your choice (1–11):";
+        System.out.println(drinkMenu);
         DrinkFlavor drinkFlavor = null;
-        userChoice = getUserChoice(scanner,1,11,drinkSizeMenu);
+        userChoice = getUserChoice(scanner,1,11,drinkMenu);
         switch (userChoice){
             case 1 -> drinkFlavor = DrinkFlavor.COCA_COLA;
             case 2 -> drinkFlavor = DrinkFlavor.PEPSI;
@@ -113,10 +115,9 @@ public class UserInterFace {
         }
 
         assert drinkSize != null;
+        System.out.println(drink.drinkDetails() + "added.");
         drink.addDrink(drinkFlavor,drinkSize);
-
-
-
+        order.addItem(drink);
 
     }
 
@@ -527,38 +528,6 @@ public class UserInterFace {
 
     }
 
-    private boolean processedDrinkSize(Scanner scanner, Drink drink){
-        int minValidChoice = 1;
-        int maxValidChoice = 4;
-
-        String drinkSizeMenu = "1) Small    $2.00\n" +
-                "2) Medium   $2.50\n" +
-                "3) Large    $3.00\n" +
-                "4) Cancel drink\n" +
-                "\n" +
-                "Enter your choice (1–4):";
-
-        System.out.println(drinkSizeMenu);
-        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, drinkSizeMenu);
-
-
-        switch (userChoice) {
-            case 1 -> {
-                drink.setSize(Size.SMALL);
-            }
-            case 2 -> {
-                sandwich.setSize(Size.MEDIUM);
-            }
-            case 3 -> {
-                sandwich.setSize(Size.LARGE);
-            }
-            case 4 -> {
-                return false;
-            }
-
-        }
-        return true;
-    }
     public boolean processedSandwichSize(Scanner scanner, Sandwich sandwich){
         int minValidChoice = 1;
         int maxValidChoice = 4;

@@ -3,9 +3,9 @@ package com.plurasight;
 import java.math.BigDecimal;
 
 public class Drink extends Item {
-    Size size;
-    DrinkFlavor flavor;
-    BigDecimal price;
+    private Size size;
+    private DrinkFlavor flavor;
+    private BigDecimal price;
 
 
     public void addDrink(DrinkFlavor drinkFlavor, Size drinkSize){
@@ -30,7 +30,7 @@ public class Drink extends Item {
     }
 
     public String drinkDetails(){
-        String details = this.size + " " + this.flavor + "  ....  $"+ this.price;
+        String details = this.size + " " + this.flavor + "  ....  $"+ this.price.setScale(2);
         return details;
     }
 
