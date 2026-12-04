@@ -48,19 +48,22 @@ public class userInterface {
                 "\n" +
                 "Your choice (1–5):";
 
-        System.out.println(orderScreenMenu);
-        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, orderScreenMenu);
-        switch (userChoice) {
-            case 1 -> addSandwich(scanner, order);
-            case 2 -> addDrink(scanner,order);
-            case 3 -> addChips(scanner,order);
-            case 4 -> checkoutOrder(scanner,order);
-            default -> {
-                return;
+        while(true) {
+            System.out.println(orderScreenMenu);
+            int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, orderScreenMenu);
+            switch (userChoice) {
+                case 1 -> addSandwich(scanner, order);
+                case 2 -> addDrink(scanner, order);
+                case 3 -> addChips(scanner, order);
+                case 4 -> {
+                    checkoutOrder(scanner, order);
+                    return;
+                }
+
+
+
             }
-
         }
-
     }
 
     private void checkoutOrder(Scanner scanner, Order order){

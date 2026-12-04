@@ -38,7 +38,7 @@ public class Order {
             } else if (item.getClass() == Sandwich.class) {
                 details += ((Sandwich) item).sandwichDetail() + "\n";
             } else if(item instanceof Sandwich){
-                details += ((Sandwich) item).sandwichDetail();
+                details += ((Sandwich) item).sandwichDetail() + "\n";
             }
         }
         return details;
