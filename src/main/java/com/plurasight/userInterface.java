@@ -35,27 +35,28 @@ public class userInterface {
         // Lowest and highest choices allowed on this menu.
         int minValidChoice = 1;
         int maxValidChoice = 5;
-        String orderDetails;
 
-        if (order.getItems().isEmpty()) {
-            orderDetails = "Your order is empty.\n";
-        } else {
-            orderDetails = order.buildOrderDetails();
-        }
-        String orderScreenMenu = "══════════ HABIBI DELI ══════════\n" +
-                "\n" +
-                "Your Order\n" +
-                orderDetails +
-                "\n" +
-                "  1) Add Sandwich\n" +
-                "  2) Add Drink\n" +
-                "  3) Add Chips\n" +
-                "  4) Checkout\n" +
-                "  5) Cancel Order\n" +
-                "\n" +
-                "Your choice (1–5):";
 
         while(true) {
+            String orderDetails;
+
+            if (order.getItems().isEmpty()) {
+                orderDetails = "Your order is empty.\n";
+            } else {
+                orderDetails = order.buildOrderDetails();
+            }
+            String orderScreenMenu = "══════════ HABIBI DELI ══════════\n" +
+                    "\n" +
+                    "Your Order\n" +
+                    orderDetails +
+                    "\n" +
+                    "  1) Add Sandwich\n" +
+                    "  2) Add Drink\n" +
+                    "  3) Add Chips\n" +
+                    "  4) Checkout\n" +
+                    "  5) Cancel Order\n" +
+                    "\n" +
+                    "Your choice (1–5):";
             System.out.println(orderScreenMenu);
             int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, orderScreenMenu);
             switch (userChoice) {

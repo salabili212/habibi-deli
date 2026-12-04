@@ -1,0 +1,9 @@
+══════════ HABIBI DELI ══════════
+          ORDER RECEIPT
+
+December 4, 2026 at 4:46:40 AM
+
+MEDIUM PEPSI  ....  $2.50
+─────────────────────────────────
+Total        $2.50
+Thank you for ordering from Habibi Deli!
