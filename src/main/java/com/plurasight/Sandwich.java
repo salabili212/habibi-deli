@@ -6,13 +6,14 @@ import java.util.HashMap;
 
 public class Sandwich extends Item{
     private Bread bread;
-    private HashMap<Meat,Boolean> meat;
-    private HashMap<Cheese,Boolean> cheese;
-    private ArrayList<Sides> side;
-    private ArrayList<Sauce> sauces;
-    private ArrayList<RegularTopping>  regularToppings;
+    private HashMap<Meat,Boolean> meat = new HashMap<>();
+    private HashMap<Cheese,Boolean> cheese = new HashMap<>();
+    private ArrayList<Sides> side = new ArrayList<>();
+    private ArrayList<Sauce> sauces = new ArrayList<>();
+    private ArrayList<RegularTopping>  regularToppings = new ArrayList<>();
     private Size size;
-    private BigDecimal price;
+    private BigDecimal price = BigDecimal.ZERO;
+    private boolean isToasted;
 
     // Saves the bread choice and adds the base price for the sandwich size.
     public void choosBread(Bread bread){
@@ -119,7 +120,7 @@ public class Sandwich extends Item{
 
 
     //Add on the side sauce others thing
-    public void onSide(Sides side){
+    public void addSide(Sides side){
         if (this.side.contains(side)){
             System.out.println("Already added if need pick another side.");
         }else{
@@ -201,5 +202,13 @@ public class Sandwich extends Item{
 
     public void setSide(ArrayList<Sides> side) {
         this.side = side;
+    }
+
+    public boolean isToasted() {
+        return isToasted;
+    }
+
+    public void setToasted(boolean toasted) {
+        isToasted = toasted;
     }
 }

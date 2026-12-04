@@ -1,8 +1,9 @@
 package com.plurasight;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class UserInterFace {
-    public void homeScreen(){
+    public void homeScreen() {
         Scanner scanner = new Scanner(System.in);
 
         // Lowest and highest choices allowed on this menu.
@@ -18,8 +19,8 @@ public class UserInterFace {
                 "\n" +
                 "Your choice (1 or 2):";
         System.out.println(homeScreenMenu);
-        int userChoice = getUserChoice(maxValidChoice,minValidChoice);
-        if (userChoice == 1) orderScreen();
+        int userChoice = getUserChoice(scanner, maxValidChoice, minValidChoice, homeScreenMenu);
+        if (userChoice == 1) orderScreen(scanner);
         if (userChoice == 2) System.exit(0);
 
 
@@ -27,7 +28,493 @@ public class UserInterFace {
     }
 
 
-    public int getUserChoice(int maxValidChoice,int minValidChoice){
+    public void orderScreen(Scanner scanner) {
+        Order order = new Order();
+        // Lowest and highest choices allowed on this menu.
+        int minValidChoice = 1;
+        int maxValidChoice = 5;
+        String orderScreenMenu = "══════════ HABIBI DELI ══════════\n" +
+                "\n" +
+                "Your Order\n" +
+                "Your order is empty.\n" +
+                "\n" +
+                "  1) Add Sandwich\n" +
+                "  2) Add Drink\n" +
+                "  3) Add Chips\n" +
+                "  4) Checkout\n" +
+                "  5) Cancel Order\n" +
+                "\n" +
+                "Your choice (1–5):";
+
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, orderScreenMenu);
+        switch (userChoice) {
+            case 1 -> addSandwich(scanner, order);
+            case 2 -> addDrink(scanner,order);
+            case 3 -> addChips(scanner,order);
+            case 1 -> checkoutOrder(scanner,order);
+            default -> {
+                return;
+            }
+
+        }
+
 
     }
+
+    private void addDrink(Scanner scanner, Order order){
+        Drink drink = new Drink();
+
+
+    }
+
+
+    private void addSandwich(Scanner scanner, Order order) {
+        Sandwich sandwich = new Sandwich();
+        int minValidChoice = 1;
+        int maxValidChoice = 4;
+        String sandwichMenu = "1) Choose your toppings\n" +
+                "   Meat, Cheese, and Regular Toppings\n" +
+                "\n" +
+                "2) Would you like your sandwich toasted?\n" +
+                "3) Confirm and add sandwich to your order\n" +
+                "4)Cancel this sandwich\n";
+
+
+        boolean sizeSelected = processedSize(scanner, sandwich);
+        boolean breadSelected = false;
+        if(sizeSelected) breadSelected = processAddBread(scanner, sandwich);
+
+
+
+        if (sizeSelected  && breadSelected ) {
+            System.out.println(sandwichMenu);
+            int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, sandwichMenu);
+            switch (userChoice) {
+                case 1 -> {
+                    addToppings(scanner, sandwich);
+                }
+                case 2 -> {
+                    toastedSandwich(scanner, sandwich);
+                }
+                case 3 -> {
+                    addSandwichToOrder(sandwich, order);
+                }
+                case 4 -> {
+                    return;
+                }
+            }
+        } else {
+            return;
+        }
+
+
+    }
+
+    private void addSandwichToOrder(Sandwich sandwich,Order order){
+        order.addItem(sandwich);
+    }
+
+    private void toastedSandwich(Scanner scanner, Sandwich sandwich){
+        int minValidChoice = 1;
+        int maxValidChoice = 2;
+        String toastChoiceMenu = "Would you like your sandwich toasted?\n" +
+                "\n" +
+                "1) Yes, toast it\n" +
+                "2) No, leave it untoasted";
+
+        int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,toastChoiceMenu);
+        switch (userChoice){
+            case 1 -> sandwich.setToasted(true);
+            case 2 -> sandwich.setToasted(false);
+        }
+    }
+
+    public void addToppings(Scanner scanner,Sandwich sandwich) {
+        int minValidChoice = 1;
+        int maxValidChoice = 6;
+        String toppingsMenu = "==============================\n" +
+                "     SANDWICH Toppings\n" +
+                "==============================\n" +
+                "\n" +
+                "1) Add meat\n" +
+                "2) Add cheese\n" +
+                "3) Add other toppings\n" +
+                "4) Add sauces\n" +
+                "5) Add a side\n" +
+                "6) Done with toppings\n" +
+                "\n" +
+                "Choose a topping category or enter 5 to continue:";
+
+        while(true) {
+            System.out.println(toppingsMenu);
+            int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, toppingsMenu);
+
+            switch (userChoice) {
+                case 1 -> addMeat(scanner, sandwich);
+                case 2 -> addCheese(scanner, sandwich);
+                case 3 -> addOtherTopping(scanner, sandwich);
+                case 4 -> addSauce(scanner, sandwich);
+                case 5 -> addSide(scanner, sandwich);
+                case 6 -> {
+                    return;
+                }
+            }
+        }
+
+    }
+
+    private void addSide(Scanner scanner, Sandwich sandwich){
+        int minValidChoice = 1;
+        int maxValidChoice = 3;
+
+
+        String sauceMenu = "==============================\n" +
+                "      SANDWICH TOPPINGS\n" +
+                "         Choose a Side\n" +
+                "==============================\n" +
+                "\n" +
+                "1) Au jus\n" +
+                "2) Sauce on the side\n" +
+                "3) Back to toppings\n" +
+                "\n" +
+                "Enter your choice (1–3):";
+
+        while (true) {
+            System.out.println(sauceMenu);
+            int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, sauceMenu);
+
+            switch (userChoice) {
+                case 1 -> sandwich.addSide(Sides.au_jus);
+                case 2 -> sandwich.addSide(Sides.sauce);
+                case 3 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    private void addSauce(Scanner scanner, Sandwich sandwich){
+        int minValidChoice = 1;
+        int maxValidChoice = 6;
+
+
+
+        String sauceMenu = "==============================\n" +
+                "      SANDWICH TOPPINGS\n" +
+                "         Choose a Sauce\n" +
+                "==============================\n" +
+                "\n" +
+                "All sauces are included.\n" +
+                "\n" +
+                "1) Mayo\n" +
+                "2) Mustard\n" +
+                "3) Ketchup\n" +
+                "4) Italian\n" +
+                "5) Thousand Island Dressing\n" +
+                "6) Vinaigrette\n" +
+                "7) Back to toppings\n" +
+                "\n" +
+                "Enter your choice (1–7):";
+
+        while (true) {
+            System.out.println(sauceMenu);
+            int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, sauceMenu);
+
+            switch (userChoice) {
+                case 1 -> sandwich.addSauce(Sauce.mayo);
+                case 2 -> sandwich.addSauce(Sauce.mustard);
+                case 3 -> sandwich.addSauce(Sauce.ketchup);
+                case 4 -> sandwich.addSauce(Sauce.italian);
+                case 5 -> sandwich.addSauce(Sauce.thousand_island);
+                case 6 -> sandwich.addSauce(Sauce.vinaigrette);
+                case 7 -> {
+                    return;
+                }
+            }
+        }
+
+    }
+
+    private void addOtherTopping(Scanner scanner, Sandwich sandwich){
+        int minValidChoice = 1;
+        int maxValidChoice = 5;
+
+        String toppingsMenu = "==============================\n" +
+                "      SANDWICH TOPPINGS\n" +
+                "        Other Toppings\n" +
+                "==============================\n" +
+                "\n" +
+                "All regular toppings are included.\n" +
+                "\n" +
+                " 1) Lettuce\n" +
+                " 2) Peppers\n" +
+                " 3) Onions\n" +
+                " 4) Tomatoes\n" +
+                " 5) Jalapeños\n" +
+                " 6) Cucumbers\n" +
+                " 7) Pickles\n" +
+                " 8) Guacamole\n" +
+                " 9) Mushrooms\n" +
+                "10) Back to toppings\n" +
+                "\n" +
+                "Enter your choice (1–10):";
+
+        while(true) {
+            System.out.println(toppingsMenu);
+            int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, toppingsMenu);
+
+            switch (userChoice) {
+                case 1 -> sandwich.addRegularToppings(RegularTopping.lettuce);
+                case 2 -> sandwich.addRegularToppings(RegularTopping.peppers);
+                case 3 -> sandwich.addRegularToppings(RegularTopping.onions);
+                case 4 -> sandwich.addRegularToppings(RegularTopping.tomatoes);
+                case 5 -> sandwich.addRegularToppings(RegularTopping.jalapeños);
+                case 6 -> sandwich.addRegularToppings(RegularTopping.cucumbers);
+                case 7 -> sandwich.addRegularToppings(RegularTopping.pickles);
+                case 8 -> sandwich.addRegularToppings(RegularTopping.guacamole);
+                case 9 -> sandwich.addRegularToppings(RegularTopping.mushrooms);
+                case 10 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    private void addCheese(Scanner scanner,Sandwich sandwich){
+        int minValidChoice = 1;
+        int maxValidChoice = 7;
+        String meatMenu = "==============================\n" +
+                "      SANDWICH TOPPINGS\n" +
+                "        Choose Cheese\n" +
+                "==============================\n" +
+                "\n" +
+                "1) American\n" +
+                "2) Provolone\n" +
+                "3) Cheddar\n" +
+                "4) Swiss\n" +
+                "5) Back to toppings\n" +
+                "\n" +
+                "Enter your choice (1–5):";
+
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, meatMenu);
+        int extra;
+        switch (userChoice) {
+            case 1 -> {
+                System.out.println("Would you like extra American?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra American?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addCheese(Cheese.american,true)
+                } else {
+                    sandwich.addCheese(Cheese.american, false);
+                }
+            }
+            case 2 -> {
+                System.out.println("Would you like extra Provolone?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra Provolone?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addCheese(Cheese.provolone, true);
+                } else {
+                    sandwich.addCheese(Cheese.provolone, false);
+                }
+            }
+            case 3 -> {
+                System.out.println("Would you like extra Cheddar?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra Cheddar?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addCheese(Cheese.cheddar, true);
+                } else {
+                    sandwich.addCheese(Cheese.cheddar, false);
+                }
+            }
+            case 4 -> {
+                System.out.println("Would you like extra Roast Swiss?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra Roast Swiss?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addCheese(Cheese.swiss, true);
+                } else {
+                    sandwich.addCheese(Cheese.swiss, false);
+                }
+            }
+            case 5 -> {
+                return;
+            }
+
+        }
+    }
+
+
+    public void addMeat(Scanner scanner, Sandwich sandwich) {
+        int minValidChoice = 1;
+        int maxValidChoice = 7;
+        String meatMenu = "==============================\n" +
+                "      SANDWICH TOPPINGS\n" +
+                "         Choose Meat\n" +
+                "==============================\n" +
+                "\n" +
+                "1) Steak\n" +
+                "2) Ham\n" +
+                "3) Salami\n" +
+                "4) Roast Beef\n" +
+                "5) Chicken\n" +
+                "6) Bacon\n" +
+                "7) Back to toppings\n" +
+                "\n" +
+                "Enter your choice (1–7):";
+
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, meatMenu);
+        int extra;
+        switch (userChoice) {
+            case 1 -> {
+                System.out.println("Would you like extra steak?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra steak?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addMeat(Meat.steak, true);
+                } else {
+                    sandwich.addMeat(Meat.steak, false);
+                }
+            }
+            case 2 -> {
+                System.out.println("Would you like extra ham?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra ham?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addMeat(Meat.ham, true);
+                } else {
+                    sandwich.addMeat(Meat.ham, false);
+                }
+            }
+            case 3 -> {
+                System.out.println("Would you like extra salami?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra salami?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addMeat(Meat.salami, true);
+                } else {
+                    sandwich.addMeat(Meat.salami, false);
+                }
+            }
+            case 4 -> {
+                System.out.println("Would you like extra Roast Beef?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra Roast Beef?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addMeat(Meat.roast_beef, true);
+                } else {
+                    sandwich.addMeat(Meat.roast_beef, false);
+                }
+            }
+            case 5 -> {
+                System.out.println("Would you like extra chicken?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra chicken?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addMeat(Meat.chicken, true);
+                } else {
+                    sandwich.addMeat(Meat.chicken, false);
+                }
+            }
+            case 6 -> {
+                System.out.println("Would you like extra Bacon?\n1)Yes\n2)No");
+                extra = getUserChoice(scanner, 1, 2, "Would you like extra Bacon?\n1)Yes\n2)No");
+                if (extra == 1) {
+                    sandwich.addMeat(Meat.bacon, true);
+                } else {
+                    sandwich.addMeat(Meat.bacon, false);
+                }
+            }
+            case 7 -> {
+                return;
+            }
+
+        }
+    }
+
+    public boolean processAddBread (Scanner scanner, Sandwich sandwich){
+        int minValidChoice = 1;
+        int maxValidChoice = 5;
+        String breadMenu = "==============================\n" +
+                "     BUILD YOUR SANDWICH\n" +
+                "         Choose Bread\n" +
+                "==============================\n" +
+                "\n" +
+                "1) White\n" +
+                "2) Wheat\n" +
+                "3) Rye\n" +
+                "4) Wrap\n" +
+                "5)Cancel\n" +
+                "Choose your bread (1–5):";
+
+        System.out.println(breadMenu);
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, breadMenu);
+
+
+        switch (userChoice) {
+            case 1 -> {
+                sandwich.choosBread(Bread.white);
+            }
+            case 2 -> {
+                sandwich.choosBread(Bread.wheat);
+            }
+            case 3 -> {
+                sandwich.choosBread(Bread.rye);
+            }
+            case 4 -> {
+                sandwich.choosBread(Bread.wrap);
+            }
+            case 5 -> {
+                return false;
+            }
+        }
+        return true;
+
+
+    }
+    public boolean processedSize(Scanner scanner, Sandwich sandwich){
+        int minValidChoice = 1;
+        int maxValidChoice = 4;
+
+        String breadMenu = "==============================\n" +
+                "    Choose Your Sandwich Size\n" +
+                "==============================\n" +
+                "\n" +
+                "1) Small  (4)   $5.50\n" +
+                "2) Medium (8)   $7.00\n" +
+                "3) Large  (12)  $8.50\n" +
+                "4)cancel\n" +
+                "Enter your choice (1–4):";
+
+        System.out.println(breadMenu);
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, breadMenu);
+
+
+        switch (userChoice) {
+            case 1 -> {
+                sandwich.setSize(Size.LARGE);
+            }
+            case 2 -> {
+                sandwich.setSize(Size.MEDIUM);
+            }
+            case 3 -> {
+                sandwich.setSize(Size.SMALL);
+            }
+            case 4 -> {
+                return false;
+            }
+
+        }
+        return true;
+    }
+
+    public int getUserChoice (Scanner scanner,int minValidChoice, int maxValidChoice, String menu){
+
+        while (true) {
+            try {
+                int userChoice = scanner.nextInt();
+                if (userChoice >= minValidChoice && userChoice <= maxValidChoice) {
+                    return userChoice;
+                }
+            } catch (InputMismatchException missMatch) {
+                System.out.println("Invalid input please Try again:).\n" + menu);
+            }
+        }
+    }
+
+
 }
+
