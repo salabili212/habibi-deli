@@ -19,7 +19,7 @@ public class UserInterFace {
                 "\n" +
                 "Your choice (1 or 2):";
         System.out.println(homeScreenMenu);
-        int userChoice = getUserChoice(scanner, maxValidChoice, minValidChoice, homeScreenMenu);
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, homeScreenMenu);
         if (userChoice == 1) orderScreen(scanner);
         if (userChoice == 2) System.exit(0);
 
@@ -46,6 +46,7 @@ public class UserInterFace {
                 "\n" +
                 "Your choice (1–5):";
 
+        System.out.println(orderScreenMenu);
         int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, orderScreenMenu);
         switch (userChoice) {
             case 1 -> addSandwich(scanner, order);
