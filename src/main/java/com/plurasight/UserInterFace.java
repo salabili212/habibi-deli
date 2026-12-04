@@ -60,7 +60,29 @@ public class UserInterFace {
 
     }
 
-    private void checkoutOrder(Scanner, Order){
+    private void checkoutOrder(Scanner scanner, Order order){
+        int minValidChoice = 1;
+        int maxValidChoice = 2;
+        String checkoutMenu = "══════════ HABIBI DELI ══════════\n" +
+                "Review your order\n" +
+                order.displayOrderDetails() +
+                "Order total      $" + order.orderTotalPrice() + "\n\n1) Confirm order\n" +
+                "2) Cancel order\n" +
+                "\n" +
+                "Enter your choice (1–2):";
+
+        System.out.println(checkoutMenu);
+        int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,checkoutMenu);
+        switch (userChoice){
+            case 1 ->
+        }
+
+
+
+
+
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, me)
+
 
     }
 
@@ -76,7 +98,7 @@ public class UserInterFace {
                 "4) Salt & Vinegar\n" +
                 "5) Cheddar\n" +
                 "6) Spicy\n" +
-                "7) Cancel chips\n" +
+                "7) Done\n" +
                 "\n" +
                 "Enter your choice (1–7):";
 
