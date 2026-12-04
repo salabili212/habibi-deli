@@ -47,9 +47,9 @@ public class UserInterFace {
         int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, orderScreenMenu);
         switch (userChoice) {
             case 1 -> addSandwich(scanner, order);
-            case 2 -> addDrink(scanner);
-            case 3 -> addChips(scanner);
-            case 1 -> checkoutOrder(scanner);
+            case 2 -> addDrink(scanner,order);
+            case 3 -> addChips(scanner,order);
+            case 1 -> checkoutOrder(scanner,order);
             default -> {
                 return;
             }
@@ -59,8 +59,14 @@ public class UserInterFace {
 
     }
 
+    private void addDrink(Scanner scanner, Order order){
+        Drink drink = new Drink();
 
-    public void addSandwich(Scanner scanner, Order order) {
+
+    }
+
+
+    private void addSandwich(Scanner scanner, Order order) {
         Sandwich sandwich = new Sandwich();
         int minValidChoice = 1;
         int maxValidChoice = 4;
@@ -73,7 +79,8 @@ public class UserInterFace {
 
 
         boolean sizeSelected = processedSize(scanner, sandwich);
-        boolean breadSelected  = processAddBread(scanner, sandwich);
+        boolean breadSelected = false;
+        if(sizeSelected) breadSelected = processAddBread(scanner, sandwich);
 
 
 

@@ -6,13 +6,13 @@ import java.util.HashMap;
 
 public class Sandwich extends Item{
     private Bread bread;
-    private HashMap<Meat,Boolean> meat;
-    private HashMap<Cheese,Boolean> cheese;
-    private ArrayList<Sides> side;
-    private ArrayList<Sauce> sauces;
-    private ArrayList<RegularTopping>  regularToppings;
+    private HashMap<Meat,Boolean> meat = new HashMap<>();
+    private HashMap<Cheese,Boolean> cheese = new HashMap<>();
+    private ArrayList<Sides> side = new ArrayList<>();
+    private ArrayList<Sauce> sauces = new ArrayList<>();
+    private ArrayList<RegularTopping>  regularToppings = new ArrayList<>();
     private Size size;
-    private BigDecimal price;
+    private BigDecimal price = BigDecimal.ZERO;
     private boolean isToasted;
 
     // Saves the bread choice and adds the base price for the sandwich size.
