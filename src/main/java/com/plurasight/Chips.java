@@ -26,7 +26,7 @@ public class Chips extends Item {
     }
 
     public String chipDetails(){
-        return this.flavor + "  .......  $" + this.price;
+        return this.flavor + " Chips  .......  $" + this.price;
     }
 
 

@@ -137,6 +137,8 @@ public class userInterface {
                 }
             }
             order.addItem(chips);
+            System.out.println("Chips added.\n");
+            System.out.println(chipsMenu);
         }
     }
 

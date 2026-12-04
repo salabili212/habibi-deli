@@ -50,6 +50,7 @@ public class Sandwich extends Item{
                     case SMALL -> addPrice(1.5);
                 }
             }else{
+                this.meat.put(meat,extra);
                 switch (this.size) {
                     case LARGE -> addPrice(3);
                     case MEDIUM -> addPrice(2);
@@ -85,6 +86,7 @@ public class Sandwich extends Item{
                     case SMALL -> addPrice(1.05);
                 }
             }else{
+                this.cheese.put(cheese,extra);
                 switch (size) {
                     case LARGE -> addPrice(2.25);
                     case MEDIUM -> addPrice(1.50);

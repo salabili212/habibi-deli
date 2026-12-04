@@ -1,0 +1,10 @@
+══════════ HABIBI DELI ══════════
+          ORDER RECEIPT
+
+December 4, 2026 at 9:55:42 AM
+
+SOUR_CREAM_AND_ONION  .......  $2.75
+LARGE SPRITE  ....  $3.00
+─────────────────────────────────
+Total        $5.75
+Thank you for ordering from Habibi Deli!

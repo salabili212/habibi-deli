@@ -47,6 +47,7 @@ public void addMeat(Meat meat, Boolean extra) {
                 case SMALL -> addPrice(1.50);
             }
         } else {
+            this.meat.put(meat,extra);
             switch (this.size) {
                 case LARGE -> addPrice(3.00);
                 case MEDIUM -> addPrice(2.00);
@@ -74,4 +75,4 @@ The app saves receipts in `src/main/resources/receipts/` when that folder exists
 
 ## Class diagram
 
-[View my original class diagram](docs/Habibi_Deli%20Diagram.pdf)
+[View my original class diagram](docs/Habibi_Deli_Diagram.pdf)
