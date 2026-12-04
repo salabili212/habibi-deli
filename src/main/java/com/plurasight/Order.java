@@ -58,6 +58,6 @@ public class Order {
     }
 
     public void setOrderPrice(BigDecimal orderPrice) {
-        this.orderTotalPrice = orderPrice;
+        orderTotalPrice = orderPrice;
     }
 }
