@@ -6,6 +6,7 @@ import java.util.HashMap;
 
 public class Sandwich extends Item{
     private Bread bread;
+    // Each selected meat or cheese stores whether the customer requested an extra portion.
     private HashMap<Meat,Boolean> meat = new HashMap<>();
     private HashMap<Cheese,Boolean> cheese = new HashMap<>();
     private ArrayList<Sides> side = new ArrayList<>();
@@ -25,7 +26,7 @@ public class Sandwich extends Item{
         }
     }
 
-    // Saves the meat choice and adds the meat charge for the sandwich size, and it does check extra meat needed.
+    // The regular portion was already charged, so add only the extra portion price.
     public void addMeat(Meat meat,Boolean extra){
         if(this.meat.containsKey(meat) && this.meat.get(meat) == false) {
             if(extra == true){
@@ -60,7 +61,7 @@ public class Sandwich extends Item{
 
 
 
-    // Saves the cheese choice and adds the cheese charge for the sandwich size, and add extra if needed.
+    // The regular portion was already charged, so add only the extra portion price.
     public void addCheese(Cheese cheese,boolean extra){
         if(this.cheese.containsKey(cheese) && this.cheese.get(cheese) == false) {
             if(extra == true){
@@ -113,7 +114,7 @@ public class Sandwich extends Item{
     }
 
 
-    //Add on the side sauce others thing
+    // Each side is included in the price and can be selected once.
     public void addSide(Sides side){
         if (this.side.contains(side)){
             System.out.println("Already added if need pick another side.");
@@ -166,7 +167,12 @@ public class Sandwich extends Item{
     }
 
     public String sandwichDetail(){
-        return this.size + " " + this.meat + "sandwich  ....  $"+ this.price;
+        if(meat == null){
+            return this.size + " " +  "sandwich  ....  $"+ this.price;
+        } else{
+            return this.size + " " + this.meat + "sandwich  ....  $"+ this.price;
+        }
+
     }
 
     @Override

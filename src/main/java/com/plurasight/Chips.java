@@ -3,14 +3,16 @@ package com.plurasight;
 import java.math.BigDecimal;
 
 public class Chips extends Item {
-    ChipFlavor flavor;
-    BigDecimal price;
+    private ChipFlavor flavor;
+    private BigDecimal price;
 
+    // All chip flavors cost the same per bag.
     public void addChips(ChipFlavor flavor){
         this.flavor = flavor;
         addPrice(2.75);
 
     }
+
 
     @Override
     void addPrice(double price){

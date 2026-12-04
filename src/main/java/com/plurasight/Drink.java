@@ -11,6 +11,7 @@ public class Drink extends Item {
     public void addDrink(DrinkFlavor drinkFlavor, Size drinkSize){
         this.size = drinkSize;
         this.flavor = drinkFlavor;
+        // The drink price depends on the size. All flavors cost the same for that size.
         switch (drinkSize){
             case LARGE -> addPrice(3);
             case MEDIUM -> addPrice(2.50);

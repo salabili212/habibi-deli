@@ -2,7 +2,7 @@ package com.plurasight;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class UserInterFace {
+public class userInterface {
     public void homeScreen() {
         Scanner scanner = new Scanner(System.in);
 
@@ -28,6 +28,7 @@ public class UserInterFace {
     }
 
 
+    // Keep the same order while the customer adds items or reviews checkout.
     public void orderScreen(Scanner scanner) {
         Order order = new Order();
         // Lowest and highest choices allowed on this menu.
@@ -66,7 +67,7 @@ public class UserInterFace {
         int maxValidChoice = 2;
         String checkoutMenu = "══════════ HABIBI DELI ══════════\n" +
                 "Review your order\n" +
-                order.displayOrderDetails() +
+                order.buildOrderDetails() +
                 "Order total      $" + order.orderTotalPrice() + "\n\n1) Confirm order\n" +
                 "2) Cancel order\n" +
                 "\n" +
@@ -77,7 +78,8 @@ public class UserInterFace {
         switch (userChoice){
             case 1 -> {
                 Receipt receipt = new Receipt(order);
-                receipt.addNewReceipt();
+                // Save a receipt only after the customer confirms the order.
+                receipt.saveReceipt();
                 homeScreen();
             }
             case 2 -> homeScreen();
@@ -112,6 +114,7 @@ public class UserInterFace {
 
         while(true){
             int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,chipsMenu);
+            // Create a new bag for each selection so later choices do not change earlier items.
             Chips chips = new Chips();
             switch (userChoice){
                 case 1 -> chips.addChips(ChipFlavor.ORIGINAL);
@@ -206,6 +209,7 @@ public class UserInterFace {
                 "4)Cancel this sandwich\n";
 
 
+        // Choose the size first because selecting bread adds the base price for that size.
         boolean sizeSelected = processedSandwichSize(scanner, sandwich);
         boolean breadSelected = false;
         if(sizeSelected) breadSelected = processAddBread(scanner, sandwich);
@@ -648,10 +652,13 @@ public class UserInterFace {
                 if (userChoice >= minValidChoice && userChoice <= maxValidChoice) {
                     return userChoice;
                 }else{
+
                     System.out.println("Invalid input please Try again:).\n");
                 }
             } catch (InputMismatchException missMatch) {
+
                 System.out.println("Invalid input please Try again:).\n" + menu);
+                // Clear the invalid input so the next attempt can read a new choice.
                 scanner.nextLine();
             }
         }

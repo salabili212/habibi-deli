@@ -13,7 +13,7 @@ public class Order {
         this.items.add(newItem);
     }
 
-    //Get the total price of the Order
+    // Calculate the total from the current items so it stays correct after an item is added or removed.
     public BigDecimal orderTotalPrice(){
         BigDecimal orderTotalPrice = BigDecimal.ZERO;
         for (Item item : this.items){
@@ -27,8 +27,8 @@ public class Order {
         this.items.remove(item);
     }
 
-    //Display the order details
-    public String displayOrderDetails(){
+    // Use the same item summary for checkout and the saved receipt.
+    public String buildOrderDetails(){
         String details = "";
         for(Item item : items){
             if (item.getClass() == Chips.class){
