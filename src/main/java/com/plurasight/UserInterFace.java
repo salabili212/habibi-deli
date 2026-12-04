@@ -63,7 +63,58 @@ public class UserInterFace {
 
     private void addDrink(Scanner scanner, Order order){
         Drink drink = new Drink();
-        String drinkMenu =
+        Size drinkSize = null;
+        String drinkSizeMenu = "Choose your drink size\n" +
+                "\n" +
+                "1) Small    $2.00\n" +
+                "2) Medium   $2.50\n" +
+                "3) Large    $3.00\n" +
+                "4) Cancel drink\n" +
+                "\n" +
+                "Enter your choice (1–4):";
+        int userChoice = getUserChoice(scanner,1,4,drinkSizeMenu);
+        switch (userChoice){
+            case 1 -> drinkSize = Size.SMALL;
+            case 2 -> drinkSize = Size.MEDIUM;
+            case 3 -> drinkSize = Size.LARGE;
+            case 4 -> {
+                return;
+            }
+        }
+        String drinkMenu ="Choose your drink flavor\n" +
+                "\n" +
+                " 1) Coca-Cola\n" +
+                " 2) Pepsi\n" +
+                " 3) Sprite\n" +
+                " 4) Fanta\n" +
+                " 5) Root Beer\n" +
+                " 6) Lemonade\n" +
+                " 7) Iced Tea\n" +
+                " 8) Orange Juice\n" +
+                " 9) Water\n" +
+                "11) Cancel drink\n" +
+                "\n" +
+                "Enter your choice (1–11):";
+        DrinkFlavor drinkFlavor = null;
+        userChoice = getUserChoice(scanner,1,11,drinkSizeMenu);
+        switch (userChoice){
+            case 1 -> drinkFlavor = DrinkFlavor.COCA_COLA;
+            case 2 -> drinkFlavor = DrinkFlavor.PEPSI;
+            case 3 -> drinkFlavor = DrinkFlavor.SPRITE;
+            case 4 -> drinkFlavor = DrinkFlavor.FANTA;
+            case 5 -> drinkFlavor = DrinkFlavor.ROOT_BEER;
+            case 6 -> drinkFlavor = DrinkFlavor.LEMONADE;
+            case 7 -> drinkFlavor = DrinkFlavor.ICED_TEA;
+            case 8 -> drinkFlavor = DrinkFlavor.ORANGE_JUICE;
+            case 9 -> drinkFlavor = DrinkFlavor.WATER;
+            case 10 -> {
+                return;
+            }
+        }
+
+        assert drinkSize != null;
+        drink.addDrink(drinkFlavor,drinkSize);
+
 
 
 
