@@ -198,50 +198,147 @@ public class userInterface {
 
 
     private void addSandwich(Scanner scanner, Order order) {
-        Sandwich sandwich = new Sandwich();
         int minValidChoice = 1;
         int maxValidChoice = 4;
-        String sandwichMenu = "1) Choose your toppings\n" +
-                "   Meat, Cheese, and Regular Toppings\n" +
-                "\n" +
-                "2) Would you like your sandwich toasted?\n" +
-                "3) Confirm and add sandwich to your order\n" +
-                "4)Cancel this sandwich\n";
+        String sandwichesMenu =
+                "══════════ HABIBI DELI ══════════\n" +
+                        "Choose your sandwich\n" +
+                        "\n" +
+                        "1) Build your own\n" +
+                        "2) Philly Cheese Steak — $10.50\n" +
+                        "3) BLT — $10.50\n" +
+                        "4) Cancel sandwich\n" +
+                        "\n" +
+                        "Enter your choice (1–4):";
+        System.out.println(sandwichesMenu);
+        int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,sandwichesMenu);
 
 
-        // Choose the size first because selecting bread adds the base price for that size.
-        boolean sizeSelected = processedSandwichSize(scanner, sandwich);
-        boolean breadSelected = false;
-        if(sizeSelected) breadSelected = processAddBread(scanner, sandwich);
+        if(userChoice == 1) {
+            Sandwich sandwich = new Sandwich();
+
+            String customSandwichMenu = "1) Choose your toppings\n" +
+                    "   Meat, Cheese, and Regular Toppings\n" +
+                    "\n" +
+                    "2) Would you like your sandwich toasted?\n" +
+                    "3) Confirm and add sandwich to your order\n" +
+                    "4)Cancel this sandwich\n";
 
 
+            // Choose the size first because selecting bread adds the base price for that size.
+            boolean sizeSelected = processedSandwichSize(scanner, sandwich);
+            boolean breadSelected = false;
+            if (sizeSelected) breadSelected = processAddBread(scanner, sandwich);
 
-        if (sizeSelected  && breadSelected ) {
-            while(true) {
-                System.out.println(sandwichMenu);
-                int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, sandwichMenu);
-                switch (userChoice) {
-                    case 1 -> {
-                        addToppings(scanner, sandwich);
-                    }
-                    case 2 -> {
-                        toastedSandwich(scanner, sandwich);
-                    }
-                    case 3 -> {
-                        System.out.println(sandwich.sandwichDetail());
-                        addSandwichToOrder(sandwich, order);
-                        return;
-                    }
-                    case 4 -> {
-                        return;
+
+            if (sizeSelected && breadSelected) {
+                while (true) {
+                    System.out.println(customSandwichMenu);
+                    userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, customSandwichMenu);
+                    switch (userChoice) {
+                        case 1 -> {
+                            addToppings(scanner, sandwich);
+                        }
+                        case 2 -> {
+                            toastedSandwich(scanner, sandwich);
+                        }
+                        case 3 -> {
+                            System.out.println(sandwich.sandwichDetail());
+                            addSandwichToOrder(sandwich, order);
+                            return;
+                        }
+                        case 4 -> {
+                            return;
+                        }
                     }
                 }
+            } else {
+                return;
             }
-        } else {
-            return;
+        }else if (userChoice == 2){
+            // Add a Philly Cheese Steak to the order.
+            PhillyCheeseSteak phillyCheeseSteak = new PhillyCheeseSteak();
+            String phillyCheeseSteakMenu = "Philly Cheese Steak\n" +
+                    "Medium (8\") • White bread • Toasted\n" +
+                    "Toppings: Steak, American cheese, peppers, mayo\n" +
+                    "Price: $10.50\n" +
+                    "\n" +
+                    "1) Add toppings\n" +
+                    "2) Change toast choice\n" +
+                    "3) Remove a topping\n" +
+                    "4) Confirm and add to order\n" +
+                    "5) Cancel sandwich";
+
+            System.out.println(phillyCheeseSteakMenu);
+            userChoice = getUserChoice(scanner,1,5,phillyCheeseSteakMenu);
+            switch (userChoice){
+                case 1 -> addOtherTopping(scanner,phillyCheeseSteak);
+                case 2 -> {
+                    System.out.println("Toast sandwich?\n" +
+                            "1) Yes\n" +
+                            "2) No\n");
+                    userChoice = getUserChoice(scanner,1,2,"Toast sandwich?\n" +
+                            "1) Yes\n" +
+                            "2) No\n");
+                    if(userChoice == 1) phillyCheeseSteak.setToasted(true);
+                    if(userChoice == 2) phillyCheeseSteak.setToasted(false);
+                }
+                case 3 -> {
+                    phillyCheeseSteak.removeRegularTopping();
+
+                }
+                case 4 -> {
+                    order.addItem(phillyCheeseSteak);
+                    return;
+                }
+                case 5 -> {
+                    return;
+                }
+
+            }
+
+
+        }else if (userChoice == 3) {
+            // Add a BLT to the order.
+            BLT blt = new BLT();
+            String bltMenu = "BLT — $10.50\n" +
+                    "8\" white bread, toasted\n" +
+                    "Bacon, cheddar, lettuce, tomato, ranch\n" +
+                    "\n" +
+                    "1) Add toppings\n" +
+                    "2) Change toast choice\n" +
+                    "3) Remove a topping\n" +
+                    "4) Confirm and add to order\n" +
+                    "5) Cancel sandwich";
+
+            System.out.println(bltMenu);
+            userChoice = getUserChoice(scanner, 1, 5, bltMenu);
+            switch (userChoice) {
+                case 1 -> addOtherTopping(scanner, blt);
+                case 2 -> {
+                    System.out.println("Toast sandwich?\n" +
+                            "1) Yes\n" +
+                            "2) No\n");
+                    userChoice = getUserChoice(scanner, 1, 2, "Toast sandwich?\n" +
+                            "1) Yes\n" +
+                            "2) No\n");
+                    if (userChoice == 1) blt.setToasted(true);
+                    if (userChoice == 2) blt.setToasted(false);
+                }
+                case 3 -> {
+                    blt.removeRegularTopping();
+
+                }
+                case 4 -> {
+                    order.addItem(blt);
+                    return;
+                }
+                case 5 -> {
+                    return;
+                }
+
+            }
         }
-
-
     }
 
     private void addSandwichToOrder(Sandwich sandwich,Order order){
