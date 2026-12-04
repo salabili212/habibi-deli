@@ -1,9 +1,6 @@
 # Habibi Deli
 
-Habibi Deli is a Java console application I built for my second Java capstone.
-It lets customers start a deli order and choose sandwiches, drinks, and chips. 
-Customers can build their own sandwich by picking the size, bread, meat, cheese, and toppings. 
-They can also choose extras and decide if they want their sandwich toasted.
+Habibi Deli is a Java console application I built for my second Java capstone. It lets customers order sandwiches, drinks, and chips. Customers can build their own sandwich by picking the size, bread, meat, cheese, and toppings, or they can choose a Philly Cheesesteak or a BLT and customize it. They can also add extras and decide if they want their sandwich toasted.
 
 ## Features
 
