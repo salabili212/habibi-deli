@@ -100,7 +100,9 @@ public class UserInterFace {
                         toastedSandwich(scanner, sandwich);
                     }
                     case 3 -> {
+                        System.out.println(sandwich.sandwichDetail());
                         addSandwichToOrder(sandwich, order);
+                        return;
                     }
                     case 4 -> {
                         return;
@@ -553,9 +555,12 @@ public class UserInterFace {
                 int userChoice = scanner.nextInt();
                 if (userChoice >= minValidChoice && userChoice <= maxValidChoice) {
                     return userChoice;
+                }else{
+                    System.out.println("Invalid input please Try again:).\n");
                 }
             } catch (InputMismatchException missMatch) {
                 System.out.println("Invalid input please Try again:).\n" + menu);
+                scanner.nextLine();
             }
         }
     }

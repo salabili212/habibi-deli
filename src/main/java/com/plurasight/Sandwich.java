@@ -165,6 +165,10 @@ public class Sandwich extends Item{
         this.regularToppings = regularToppings;
     }
 
+    public String sandwichDetail(){
+        return this.size + " " + this.meat + "sandwich  ....  $"+ this.price;
+    }
+
     @Override
     public BigDecimal getPrice() {
         return price;
