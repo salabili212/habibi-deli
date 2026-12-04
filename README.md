@@ -77,4 +77,4 @@ The app saves receipts in `src/main/resources/receipts/` when that folder exists
 
 ## Class diagram
 
-[View my original class diagram](docs/class-diagram.pdf.pdf)
+[View my original class diagram](docs/Habibi_Deli%20Diagram.pdf)
