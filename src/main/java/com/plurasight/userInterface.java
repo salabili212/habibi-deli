@@ -1,4 +1,5 @@
 package com.plurasight;
+import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -269,34 +270,32 @@ public class userInterface {
                     "4) Confirm and add to order\n" +
                     "5) Cancel sandwich";
 
-            System.out.println(phillyCheeseSteakMenu);
-            userChoice = getUserChoice(scanner,1,5,phillyCheeseSteakMenu);
-            switch (userChoice){
-                case 1 -> addOtherTopping(scanner,phillyCheeseSteak);
-                case 2 -> {
-                    System.out.println("Toast sandwich?\n" +
-                            "1) Yes\n" +
-                            "2) No\n");
-                    userChoice = getUserChoice(scanner,1,2,"Toast sandwich?\n" +
-                            "1) Yes\n" +
-                            "2) No\n");
-                    if(userChoice == 1) phillyCheeseSteak.setToasted(true);
-                    if(userChoice == 2) phillyCheeseSteak.setToasted(false);
-                }
-                case 3 -> {
-                    phillyCheeseSteak.removeRegularTopping();
+            while(true) {
+                System.out.println(phillyCheeseSteakMenu);
+                userChoice = getUserChoice(scanner, 1, 5, phillyCheeseSteakMenu);
+                switch (userChoice) {
+                    case 1 -> addOtherTopping(scanner, phillyCheeseSteak);
+                    case 2 -> {
+                        System.out.println("Toast sandwich?\n" +
+                                "1) Yes\n" +
+                                "2) No\n");
+                        userChoice = getUserChoice(scanner, 1, 2, "Toast sandwich?\n" +
+                                "1) Yes\n" +
+                                "2) No\n");
+                        if (userChoice == 1) phillyCheeseSteak.setToasted(true);
+                        if (userChoice == 2) phillyCheeseSteak.setToasted(false);
+                    }
+                    case 3 -> removeRegularTopping(scanner, phillyCheeseSteak);
+                    case 4 -> {
+                        order.addItem(phillyCheeseSteak);
+                        return;
+                    }
+                    case 5 -> {
+                        return;
+                    }
 
                 }
-                case 4 -> {
-                    order.addItem(phillyCheeseSteak);
-                    return;
-                }
-                case 5 -> {
-                    return;
-                }
-
             }
-
 
         }else if (userChoice == 3) {
             // Add a BLT to the order.
@@ -310,35 +309,62 @@ public class userInterface {
                     "3) Remove a topping\n" +
                     "4) Confirm and add to order\n" +
                     "5) Cancel sandwich";
-
-            System.out.println(bltMenu);
-            userChoice = getUserChoice(scanner, 1, 5, bltMenu);
-            switch (userChoice) {
-                case 1 -> addOtherTopping(scanner, blt);
-                case 2 -> {
-                    System.out.println("Toast sandwich?\n" +
-                            "1) Yes\n" +
-                            "2) No\n");
-                    userChoice = getUserChoice(scanner, 1, 2, "Toast sandwich?\n" +
-                            "1) Yes\n" +
-                            "2) No\n");
-                    if (userChoice == 1) blt.setToasted(true);
-                    if (userChoice == 2) blt.setToasted(false);
+            while(true){
+                System.out.println(bltMenu);
+                userChoice = getUserChoice(scanner, 1, 5, bltMenu);
+                switch (userChoice) {
+                    case 1 -> addOtherTopping(scanner, blt);
+                    case 2 -> {
+                        System.out.println("Toast sandwich?\n" +
+                                "1) Yes\n" +
+                                "2) No\n");
+                        userChoice = getUserChoice(scanner, 1, 2, "Toast sandwich?\n" +
+                                "1) Yes\n" +
+                                "2) No\n");
+                        if (userChoice == 1) blt.setToasted(true);
+                        if (userChoice == 2) blt.setToasted(false);
+                    }
+                    case 3 -> removeRegularTopping(scanner, blt);
+                    case 4 -> {
+                        order.addItem(blt);
+                        return;
+                    }
+                    case 5 -> {
+                        return;
+                    }
                 }
-                case 3 -> {
-                    blt.removeRegularTopping();
-
-                }
-                case 4 -> {
-                    order.addItem(blt);
-                    return;
-                }
-                case 5 -> {
-                    return;
-                }
-
             }
         }
+    }
+
+    private void removeRegularTopping(Scanner scanner, Sandwich sandwich) {
+        ArrayList<RegularTopping> regularToppings = sandwich.getRegularToppings();
+
+        if (regularToppings.isEmpty()) {
+            System.out.println("There are no regular toppings to remove.");
+            return;
+        }
+
+        int minValidChoice = 1;
+        int maxValidChoice = regularToppings.size() + 1;
+
+        String removeToppingMenu = "Choose a topping to remove:\n";
+
+        for (int i = 0; i < regularToppings.size(); i++) {
+            removeToppingMenu += (i + 1) + ") " + regularToppings.get(i) + "\n";
+        }
+
+        removeToppingMenu += maxValidChoice + ") Back to sandwich\n";
+
+        System.out.println(removeToppingMenu);
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, removeToppingMenu);
+
+        if (userChoice == maxValidChoice) {
+            return;
+        }
+
+        RegularTopping selectedTopping = regularToppings.get(userChoice - 1);
+        sandwich.removeRegularTopping(selectedTopping);
     }
 
     private void addSandwichToOrder(Sandwich sandwich,Order order){

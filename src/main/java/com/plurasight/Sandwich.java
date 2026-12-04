@@ -130,8 +130,8 @@ public class Sandwich extends Item{
         BigDecimal p = BigDecimal.valueOf(price);
         this.price = this.price.add(p);
     }
-    public void removeRegularTopping(){
-        regularToppings.clear();
+    public void removeRegularTopping(RegularTopping topping){
+        this.regularToppings.remove(topping);
     }
 
 
