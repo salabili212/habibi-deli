@@ -72,7 +72,7 @@ public class UserInterFace {
                 "4)Cancel this sandwich\n";
 
 
-        boolean sizeSelected = proccessAddSize(scanner, sandwich);
+        boolean sizeSelected = processedSize(scanner, sandwich);
         boolean breadSelected  = processAddBread(scanner, sandwich);
 
 
@@ -88,7 +88,7 @@ public class UserInterFace {
                     toastedSandwich(scanner, sandwich);
                 }
                 case 3 -> {
-                    confirmSandwich(scanner, sandwich, order);
+                    addSandwichToOrder(sandwich, order);
                 }
                 case 4 -> {
                     return;
@@ -101,7 +101,9 @@ public class UserInterFace {
 
     }
 
-    private void addSandwichToorder
+    private void addSandwichToOrder(Sandwich sandwich,Order order){
+        order.addItem(sandwich);
+    }
 
     private void toastedSandwich(Scanner scanner, Sandwich sandwich){
         int minValidChoice = 1;
@@ -436,30 +438,28 @@ public class UserInterFace {
         switch (userChoice) {
             case 1 -> {
                 sandwich.choosBread(Bread.white);
-                return true;
             }
             case 2 -> {
                 sandwich.choosBread(Bread.wheat);
-                return true;
             }
             case 3 -> {
                 sandwich.choosBread(Bread.rye);
-                return true;
             }
             case 4 -> {
                 sandwich.choosBread(Bread.wrap);
-                return true;
             }
             case 5 -> {
                 return false;
             }
         }
+        return true;
 
 
     }
-    public boolean proccessAddSize (Scanner scanner, Sandwich sandwich){
+    public boolean processedSize(Scanner scanner, Sandwich sandwich){
         int minValidChoice = 1;
         int maxValidChoice = 4;
+
         String breadMenu = "==============================\n" +
                 "    Choose Your Sandwich Size\n" +
                 "==============================\n" +
@@ -477,21 +477,19 @@ public class UserInterFace {
         switch (userChoice) {
             case 1 -> {
                 sandwich.setSize(Size.LARGE);
-                return true;
             }
             case 2 -> {
                 sandwich.setSize(Size.MEDIUM);
-                return true;
             }
             case 3 -> {
                 sandwich.setSize(Size.SMALL);
-                return true;
             }
             case 4 -> {
                 return false;
             }
 
         }
+        return true;
     }
 
     public int getUserChoice (Scanner scanner,int minValidChoice, int maxValidChoice, String menu){
