@@ -98,7 +98,7 @@ public class UserInterFace {
                 "Enter your choice (1–11):";
         System.out.println(drinkMenu);
         DrinkFlavor drinkFlavor = null;
-        userChoice = getUserChoice(scanner,1,11,drinkMenu);
+        userChoice = getUserChoice(scanner,1,10,drinkMenu);
         switch (userChoice){
             case 1 -> drinkFlavor = DrinkFlavor.COCA_COLA;
             case 2 -> drinkFlavor = DrinkFlavor.PEPSI;
@@ -115,8 +115,9 @@ public class UserInterFace {
         }
 
         assert drinkSize != null;
-        System.out.println(drink.drinkDetails() + "added.");
+
         drink.addDrink(drinkFlavor,drinkSize);
+        System.out.println(drink.drinkDetails() + "added.");
         order.addItem(drink);
 
     }

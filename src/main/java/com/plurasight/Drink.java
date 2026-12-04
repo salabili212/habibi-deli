@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 public class Drink extends Item {
     private Size size;
     private DrinkFlavor flavor;
-    private BigDecimal price;
+    private BigDecimal price = BigDecimal.ZERO;
 
 
     public void addDrink(DrinkFlavor drinkFlavor, Size drinkSize){
