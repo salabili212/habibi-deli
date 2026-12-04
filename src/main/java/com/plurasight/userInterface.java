@@ -22,7 +22,7 @@ public class userInterface {
         System.out.println(homeScreenMenu);
         int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, homeScreenMenu);
         if (userChoice == 1) orderScreen(scanner);
-        if (userChoice == 2) System.exit(0);
+        if (userChoice == 2) return;
 
 
 
@@ -64,10 +64,16 @@ public class userInterface {
                 case 2 -> addDrink(scanner, order);
                 case 3 -> addChips(scanner, order);
                 case 4 -> {
-                    checkoutOrder(scanner, order);
+                    if (order.getItems().isEmpty()) {
+                        System.out.println("Add an item before checking out.");
+                    } else {
+                        checkoutOrder(scanner, order);
+                        return;
+                    }
+                }
+                case 5 -> {
                     return;
                 }
-
 
 
             }
@@ -90,19 +96,10 @@ public class userInterface {
         switch (userChoice){
             case 1 -> {
                 Receipt receipt = new Receipt(order);
-                // Save a receipt only after the customer confirms the order.
                 receipt.saveReceipt();
-                homeScreen();
             }
             case 2 -> homeScreen();
         }
-
-
-
-
-
-
-
 
     }
 
