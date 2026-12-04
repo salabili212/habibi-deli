@@ -28,9 +28,6 @@ public class Sandwich extends Item{
     // Saves the meat choice and adds the meat charge for the sandwich size, and it does check extra meat needed.
     public void addMeat(Meat meat,Boolean extra){
         if(this.meat.containsKey(meat) && this.meat.get(meat) == false) {
-            System.out.println("That meat is already on your sandwich. Would you like an extra meat? (Y/N)");
-            //Todo:add the method to get the input for that in the userInterface
-            //todo:extra = function
             if(extra == true){
                 this.meat.put(meat,extra);
                 switch (size) {
@@ -66,9 +63,6 @@ public class Sandwich extends Item{
     // Saves the cheese choice and adds the cheese charge for the sandwich size, and add extra if needed.
     public void addCheese(Cheese cheese,boolean extra){
         if(this.cheese.containsKey(cheese) && this.cheese.get(cheese) == false) {
-            System.out.println("That cheese is already on your sandwich. Would you like an extra cheese? (Y/N)");
-            //Todo:add the method to get the input for that in the userInterface
-            //todo:extra = function
             if(extra == true){
                 this.cheese.put(cheese,extra);
                 switch (size) {

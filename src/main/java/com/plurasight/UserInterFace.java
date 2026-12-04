@@ -127,6 +127,7 @@ public class UserInterFace {
                 "1) Yes, toast it\n" +
                 "2) No, leave it untoasted";
 
+        System.out.println(toastChoiceMenu);
         int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,toastChoiceMenu);
         switch (userChoice){
             case 1 -> sandwich.setToasted(true);
@@ -148,7 +149,7 @@ public class UserInterFace {
                 "5) Add a side\n" +
                 "6) Done with toppings\n" +
                 "\n" +
-                "Choose a topping category or enter 5 to continue:";
+                "Choose a topping category or enter 6 to continue:";
 
         while(true) {
             System.out.println(toppingsMenu);
@@ -200,7 +201,7 @@ public class UserInterFace {
 
     private void addSauce(Scanner scanner, Sandwich sandwich){
         int minValidChoice = 1;
-        int maxValidChoice = 6;
+        int maxValidChoice = 7;
 
 
 
@@ -242,7 +243,7 @@ public class UserInterFace {
 
     private void addOtherTopping(Scanner scanner, Sandwich sandwich){
         int minValidChoice = 1;
-        int maxValidChoice = 5;
+        int maxValidChoice = 10;
 
         String toppingsMenu = "==============================\n" +
                 "      SANDWICH TOPPINGS\n" +
@@ -287,8 +288,8 @@ public class UserInterFace {
 
     private void addCheese(Scanner scanner,Sandwich sandwich){
         int minValidChoice = 1;
-        int maxValidChoice = 7;
-        String meatMenu = "==============================\n" +
+        int maxValidChoice = 5;
+        String cheesMenu = "==============================\n" +
                 "      SANDWICH TOPPINGS\n" +
                 "        Choose Cheese\n" +
                 "==============================\n" +
@@ -300,8 +301,9 @@ public class UserInterFace {
                 "5) Back to toppings\n" +
                 "\n" +
                 "Enter your choice (1–5):";
+        System.out.println(cheesMenu);
 
-        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, meatMenu);
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, cheesMenu);
         int extra;
         switch (userChoice) {
             case 1 -> {
@@ -366,6 +368,7 @@ public class UserInterFace {
                 "\n" +
                 "Enter your choice (1–7):";
 
+        System.out.println(meatMenu);
         int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, meatMenu);
         int extra;
         switch (userChoice) {
@@ -521,22 +524,26 @@ public class UserInterFace {
         int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, breadMenu);
 
 
+        boolean setSizeResult = false;
         switch (userChoice) {
             case 1 -> {
                 sandwich.setSize(Size.SMALL);
+                setSizeResult = true;
             }
             case 2 -> {
                 sandwich.setSize(Size.MEDIUM);
+                setSizeResult = true;
             }
             case 3 -> {
                 sandwich.setSize(Size.LARGE);
+                setSizeResult = true;
             }
             case 4 -> {
-                return false;
+                return setSizeResult;
             }
 
         }
-        return true;
+        return setSizeResult;
     }
 
     public int getUserChoice (Scanner scanner,int minValidChoice, int maxValidChoice, String menu){
