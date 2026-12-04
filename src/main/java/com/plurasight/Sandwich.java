@@ -13,6 +13,7 @@ public class Sandwich extends Item{
     private ArrayList<RegularTopping>  regularToppings;
     private Size size;
     private BigDecimal price;
+    private boolean isToasted;
 
     // Saves the bread choice and adds the base price for the sandwich size.
     public void choosBread(Bread bread){
@@ -119,7 +120,7 @@ public class Sandwich extends Item{
 
 
     //Add on the side sauce others thing
-    public void onSide(Sides side){
+    public void addSide(Sides side){
         if (this.side.contains(side)){
             System.out.println("Already added if need pick another side.");
         }else{
@@ -201,5 +202,13 @@ public class Sandwich extends Item{
 
     public void setSide(ArrayList<Sides> side) {
         this.side = side;
+    }
+
+    public boolean isToasted() {
+        return isToasted;
+    }
+
+    public void setToasted(boolean toasted) {
+        isToasted = toasted;
     }
 }
