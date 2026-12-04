@@ -16,7 +16,7 @@ public class Sandwich extends Item{
     private boolean isToasted;
 
     // Saves the bread choice and adds the base price for the sandwich size.
-    public void choosBread(Bread bread){
+    public void chooseBread(Bread bread){
         this.bread = bread;
         switch (size){
             case LARGE -> addPrice(8.50);

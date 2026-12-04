@@ -451,16 +451,16 @@ public class UserInterFace {
 
         switch (userChoice) {
             case 1 -> {
-                sandwich.choosBread(Bread.white);
+                sandwich.chooseBread(Bread.white);
             }
             case 2 -> {
-                sandwich.choosBread(Bread.wheat);
+                sandwich.chooseBread(Bread.wheat);
             }
             case 3 -> {
-                sandwich.choosBread(Bread.rye);
+                sandwich.chooseBread(Bread.rye);
             }
             case 4 -> {
-                sandwich.choosBread(Bread.wrap);
+                sandwich.chooseBread(Bread.wrap);
             }
             case 5 -> {
                 return false;
