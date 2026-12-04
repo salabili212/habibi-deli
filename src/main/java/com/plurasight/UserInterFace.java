@@ -51,7 +51,7 @@ public class UserInterFace {
             case 1 -> addSandwich(scanner, order);
             case 2 -> addDrink(scanner,order);
             case 3 -> addChips(scanner,order);
-            case 1 -> checkoutOrder(scanner,order);
+            case 4 -> checkoutOrder(scanner,order);
             default -> {
                 return;
             }
@@ -74,7 +74,12 @@ public class UserInterFace {
         System.out.println(checkoutMenu);
         int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,checkoutMenu);
         switch (userChoice){
-            case 1 ->
+            case 1 -> {
+                Receipt receipt = new Receipt(order);
+                receipt.addNewReceipt();
+                homeScreen();
+            }
+            case 2 -> homeScreen();
         }
 
 
