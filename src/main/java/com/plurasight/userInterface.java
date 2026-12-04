@@ -259,11 +259,7 @@ public class userInterface {
         }else if (userChoice == 2){
             // Add a Philly Cheese Steak to the order.
             PhillyCheeseSteak phillyCheeseSteak = new PhillyCheeseSteak();
-            String phillyCheeseSteakMenu = "Philly Cheese Steak\n" +
-                    "Medium (8\") • White bread • Toasted\n" +
-                    "Toppings: Steak, American cheese, peppers, mayo\n" +
-                    "Price: $10.50\n" +
-                    "\n" +
+            String phillyCheeseSteakMenu = "\n" +
                     "1) Add toppings\n" +
                     "2) Change toast choice\n" +
                     "3) Remove a topping\n" +
@@ -271,6 +267,14 @@ public class userInterface {
                     "5) Cancel sandwich";
 
             while(true) {
+                System.out.println("\nPhilly Cheese Steak");
+                System.out.println("Medium (8\") • White bread");
+                System.out.println("Meat: " + phillyCheeseSteak.getMeat().keySet());
+                System.out.println("Cheese: " + phillyCheeseSteak.getCheese().keySet());
+                System.out.println("Regular toppings: " + phillyCheeseSteak.getRegularToppings());
+                System.out.println("Sauces: " + phillyCheeseSteak.getSauces());
+                System.out.println("Toasted: " + (phillyCheeseSteak.isToasted() ? "Yes" : "No"));
+                System.out.println("Price: $" + phillyCheeseSteak.getPrice().setScale(2));
                 System.out.println(phillyCheeseSteakMenu);
                 userChoice = getUserChoice(scanner, 1, 5, phillyCheeseSteakMenu);
                 switch (userChoice) {
@@ -300,16 +304,21 @@ public class userInterface {
         }else if (userChoice == 3) {
             // Add a BLT to the order.
             BLT blt = new BLT();
-            String bltMenu = "BLT — $10.50\n" +
-                    "8\" white bread, toasted\n" +
-                    "Bacon, cheddar, lettuce, tomato, ranch\n" +
-                    "\n" +
+            String bltMenu = "\n" +
                     "1) Add toppings\n" +
                     "2) Change toast choice\n" +
                     "3) Remove a topping\n" +
                     "4) Confirm and add to order\n" +
                     "5) Cancel sandwich";
             while(true){
+                System.out.println("\nBLT");
+                System.out.println("Medium (8\") • White bread");
+                System.out.println("Meat: " + blt.getMeat().keySet());
+                System.out.println("Cheese: " + blt.getCheese().keySet());
+                System.out.println("Regular toppings: " + blt.getRegularToppings());
+                System.out.println("Sauces: " + blt.getSauces());
+                System.out.println("Toasted: " + (blt.isToasted() ? "Yes" : "No"));
+                System.out.println("Price: $" + blt.getPrice().setScale(2));
                 System.out.println(bltMenu);
                 userChoice = getUserChoice(scanner, 1, 5, bltMenu);
                 switch (userChoice) {
