@@ -58,11 +58,13 @@ public class UserInterFace {
 
         }
 
+    }
+
+    private void checkoutOrder(Scanner, Order){
 
     }
 
-    public void addChips(Scanner scanner, Order order){
-        Chips chips = new Chips();
+    private void addChips(Scanner scanner, Order order){
         int minValidChoice = 1;
         int maxValidChoice = 7;
 
@@ -82,6 +84,7 @@ public class UserInterFace {
 
         while(true){
             int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,chipsMenu);
+            Chips chips = new Chips();
             switch (userChoice){
                 case 1 -> chips.addChips(ChipFlavor.ORIGINAL);
                 case 2 -> chips.addChips(ChipFlavor.BBQ);
