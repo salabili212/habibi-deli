@@ -61,6 +61,8 @@ public class UserInterFace {
 
     private void addDrink(Scanner scanner, Order order){
         Drink drink = new Drink();
+        String drinkMenu =
+
 
 
     }
@@ -78,27 +80,29 @@ public class UserInterFace {
                 "4)Cancel this sandwich\n";
 
 
-        boolean sizeSelected = processedSize(scanner, sandwich);
+        boolean sizeSelected = processedSandwichSize(scanner, sandwich);
         boolean breadSelected = false;
         if(sizeSelected) breadSelected = processAddBread(scanner, sandwich);
 
 
 
         if (sizeSelected  && breadSelected ) {
-            System.out.println(sandwichMenu);
-            int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, sandwichMenu);
-            switch (userChoice) {
-                case 1 -> {
-                    addToppings(scanner, sandwich);
-                }
-                case 2 -> {
-                    toastedSandwich(scanner, sandwich);
-                }
-                case 3 -> {
-                    addSandwichToOrder(sandwich, order);
-                }
-                case 4 -> {
-                    return;
+            while(true) {
+                System.out.println(sandwichMenu);
+                int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, sandwichMenu);
+                switch (userChoice) {
+                    case 1 -> {
+                        addToppings(scanner, sandwich);
+                    }
+                    case 2 -> {
+                        toastedSandwich(scanner, sandwich);
+                    }
+                    case 3 -> {
+                        addSandwichToOrder(sandwich, order);
+                    }
+                    case 4 -> {
+                        return;
+                    }
                 }
             }
         } else {
@@ -110,6 +114,7 @@ public class UserInterFace {
 
     private void addSandwichToOrder(Sandwich sandwich,Order order){
         order.addItem(sandwich);
+
     }
 
     private void toastedSandwich(Scanner scanner, Sandwich sandwich){
@@ -301,7 +306,7 @@ public class UserInterFace {
                 System.out.println("Would you like extra American?\n1)Yes\n2)No");
                 extra = getUserChoice(scanner, 1, 2, "Would you like extra American?\n1)Yes\n2)No");
                 if (extra == 1) {
-                    sandwich.addCheese(Cheese.american,true)
+                    sandwich.addCheese(Cheese.american,true);
                 } else {
                     sandwich.addCheese(Cheese.american, false);
                 }
@@ -463,7 +468,40 @@ public class UserInterFace {
 
 
     }
-    public boolean processedSize(Scanner scanner, Sandwich sandwich){
+
+    private boolean processedDrinkSize(Scanner scanner, Drink drink){
+        int minValidChoice = 1;
+        int maxValidChoice = 4;
+
+        String drinkSizeMenu = "1) Small    $2.00\n" +
+                "2) Medium   $2.50\n" +
+                "3) Large    $3.00\n" +
+                "4) Cancel drink\n" +
+                "\n" +
+                "Enter your choice (1–4):";
+
+        System.out.println(drinkSizeMenu);
+        int userChoice = getUserChoice(scanner, minValidChoice, maxValidChoice, drinkSizeMenu);
+
+
+        switch (userChoice) {
+            case 1 -> {
+                drink.setSize(Size.SMALL);
+            }
+            case 2 -> {
+                sandwich.setSize(Size.MEDIUM);
+            }
+            case 3 -> {
+                sandwich.setSize(Size.LARGE);
+            }
+            case 4 -> {
+                return false;
+            }
+
+        }
+        return true;
+    }
+    public boolean processedSandwichSize(Scanner scanner, Sandwich sandwich){
         int minValidChoice = 1;
         int maxValidChoice = 4;
 
@@ -483,13 +521,13 @@ public class UserInterFace {
 
         switch (userChoice) {
             case 1 -> {
-                sandwich.setSize(Size.LARGE);
+                sandwich.setSize(Size.SMALL);
             }
             case 2 -> {
                 sandwich.setSize(Size.MEDIUM);
             }
             case 3 -> {
-                sandwich.setSize(Size.SMALL);
+                sandwich.setSize(Size.LARGE);
             }
             case 4 -> {
                 return false;
