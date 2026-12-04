@@ -66,7 +66,7 @@ I fixed it by clearing the invalid input so the customer could try again.
 I learned to test what happens when someone enters the wrong choice, too.
 
 
-## Receipts
+## Receipts.
 
 The `Receipt` class writes the items and total to a text file. The filename uses the date and time in the format `yyyyMMdd-HHmmss.txt`. 
 The app saves receipts in `src/main/resources/receipts/` when that folder exists.
