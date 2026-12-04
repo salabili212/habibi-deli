@@ -157,13 +157,24 @@ public class Sandwich extends Item{
         this.regularToppings = regularToppings;
     }
 
-    public String sandwichDetail(){
-        if(meat == null){
-            return this.size + " " +  "sandwich  ....  $"+ this.price;
-        } else{
-            return this.size + " " + this.meat + "sandwich  ....  $"+ this.price;
-        }
+    public String sandwichDetail() {
+        String sandwichPrice = String.format("%.2f", this.price);
 
+        if (this.meat == null || this.meat.isEmpty()) {
+            return this.size + " sandwich  ....  $" + sandwichPrice;
+        } else {
+            String meatDetails = "";
+
+            for (Meat meatType : this.meat.keySet()) {
+                if (!meatDetails.isEmpty()) {
+                    meatDetails += ", ";
+                }
+
+                meatDetails += meatType;
+            }
+
+            return this.size + " " + meatDetails + " sandwich  ....  $" + sandwichPrice;
+        }
     }
 
     @Override
