@@ -79,8 +79,9 @@ public class UserInterFace {
                 "Enter your choice (1–7):";
 
         System.out.println(chipsMenu);
-        int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,chipsMenu);
+
         while(true){
+            int userChoice = getUserChoice(scanner,minValidChoice,maxValidChoice,chipsMenu);
             switch (userChoice){
                 case 1 -> chips.addChips(ChipFlavor.ORIGINAL);
                 case 2 -> chips.addChips(ChipFlavor.BBQ);
