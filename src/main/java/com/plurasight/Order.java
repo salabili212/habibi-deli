@@ -36,7 +36,7 @@ public class Order {
             }else if (item.getClass() == Drink.class){
                 details += ((Drink) item).drinkDetails() + "\n";
             } else if (item.getClass() == Sandwich.class) {
-                details += ((Sandwich) item).sandwichDetails() + "\n";
+                details += ((Sandwich) item).() + "\n";
             }
         }
         return details;
